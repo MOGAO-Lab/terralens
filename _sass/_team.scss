@@ -1,0 +1,360 @@
+.team-page {
+  width: 100%;
+}
+
+.team-introduction {
+  margin-bottom: 2rem;
+}
+
+/* Research group sections */
+
+.team-section {
+  margin-top: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.team-section-title {
+  font-size: 1.65rem;
+  font-weight: 600;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--global-divider-color, #ddd);
+}
+
+.team-section-description {
+  margin-bottom: 1.5rem;
+  color: var(--global-text-color-light, #777);
+}
+
+/* Responsive grid */
+
+.team-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.team-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.team-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.team-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Individual team members */
+
+.team-member {
+  min-width: 0;
+  text-align: center;
+  padding: 1rem 0.5rem;
+}
+
+/* Profile photographs */
+
+.team-member-image {
+  width: 180px;
+  max-width: 100%;
+  margin: 0 auto 1.25rem;
+}
+
+.team-member-image figure {
+  margin: 0;
+}
+
+.team-member-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Member information */
+
+.team-member-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.team-member-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--global-theme-color, #0066a1);
+  margin-bottom: 0.35rem;
+}
+
+.team-member-affiliation {
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+}
+
+.team-member-institution {
+  font-size: 0.85rem;
+  color: var(--global-text-color-light, #777);
+}
+
+/* Biography */
+
+.team-member-bio {
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-top: 1rem;
+}
+
+.team-member-more-info {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Tablet layout */
+
+@media (max-width: 991px) {
+  .team-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small tablet layout */
+
+@media (max-width: 767px) {
+  .team-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-grid {
+    gap: 1.5rem;
+  }
+
+  .team-member-image {
+    width: 150px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 575px) {
+  .team-grid-2,
+  .team-grid-3,
+  .team-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .team-member {
+    padding: 1rem 0;
+  }
+
+  .team-member-image {
+    width: 160px;
+  }
+}
+
+/* ========================================
+   HOPE Research Team
+   ======================================== */
+
+.team-page {
+  width: 100%;
+}
+
+/* Introduction */
+
+.team-introduction {
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+
+/* Research sections */
+
+.team-section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.team-section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--global-divider-color, #e2e8f0);
+}
+
+.team-section-description {
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  color: var(--global-text-color-light, #64748b);
+}
+
+/* Responsive grid */
+
+.team-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.team-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.team-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.team-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Individual profiles */
+
+.team-member {
+  min-width: 0;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+}
+
+/* Profile photographs */
+
+.team-member-image {
+  width: 160px;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+}
+
+.team-member-image figure {
+  margin: 0;
+}
+
+.team-member-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Member information */
+
+.team-member-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 0.35rem;
+}
+
+.team-member-role {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--global-theme-color, #0065a4);
+  line-height: 1.5;
+  margin-bottom: 0.4rem;
+}
+
+.team-member-affiliation {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0.15rem;
+}
+
+.team-member-institution {
+  font-size: 0.85rem;
+  color: var(--global-text-color-light, #64748b);
+  line-height: 1.5;
+}
+
+/* Biography */
+
+.team-member-bio {
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.team-member-bio p {
+  margin-bottom: 0.75rem;
+}
+
+.team-member-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.team-member-more-info {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* Tablet layout */
+
+@media (max-width: 991px) {
+  .team-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small tablet layout */
+
+@media (max-width: 767px) {
+  .team-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-grid {
+    gap: 1.5rem;
+  }
+
+  .team-member-image {
+    width: 140px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 575px) {
+  .team-grid-2,
+  .team-grid-3,
+  .team-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    gap: 1.5rem;
+  }
+
+  .team-member {
+    padding: 0.75rem 0;
+  }
+
+  .team-member-image {
+    width: 160px;
+  }
+}
+
+/* Faculty profile photographs */
+
+.team-grid-2 .team-member-image {
+  width: 190px;
+}
+
+/* Student profile photographs */
+
+.team-grid-3 .team-member-image {
+  width: 150px;
+}
+
+@media (max-width: 575px) {
+  .team-grid-2 .team-member-image,
+  .team-grid-3 .team-member-image {
+    width: 160px;
+  }
+}

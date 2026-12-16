@@ -1,0 +1,90 @@
+---
+layout: page
+---
+<div class="post">
+  <article class="team-page">
+    {% if content != blank %}
+      <div class="team-introduction">
+        {{ content }}
+      </div>
+    {% endif %}
+
+    {% for group in page.profile_groups %}
+      <section class="team-section">
+        <h2 class="team-section-title">
+          {{ group.title }}
+        </h2>
+
+        {% if group.description %}
+          <p class="team-section-description">
+            {{ group.description }}
+          </p>
+        {% endif %}
+
+        <div class="team-grid team-grid-{{ group.columns | default: 3 }}">
+          {% for profile in group.profiles %}
+            <div class="team-member">
+              {% if profile.image %}
+                {% assign profile_image_path = profile.image | prepend: 'assets/img/' %}
+
+                <div class="team-member-image">
+                  {% if profile.image_circular %}
+                    {% assign profile_image_class = 'img-fluid rounded-circle' %}
+                  {% else %}
+                    {% assign profile_image_class = 'img-fluid rounded' %}
+                  {% endif %}
+
+                  {%
+                    include figure.liquid
+                    loading="lazy"
+                    path=profile_image_path
+                    class=profile_image_class
+                    sizes="180px"
+                    alt=profile.name
+                  %}
+                </div>
+              {% endif %}
+
+              {% if profile.name %}
+                <h3 class="team-member-name">
+                  {{ profile.name }}
+                </h3>
+              {% endif %}
+
+              {% if profile.role %}
+                <div class="team-member-role">
+                  {{ profile.role }}
+                </div>
+              {% endif %}
+
+              {% if profile.affiliation %}
+                <div class="team-member-affiliation">
+                  {{ profile.affiliation }}
+                </div>
+              {% endif %}
+
+              {% if profile.institution %}
+                <div class="team-member-institution">
+                  {{ profile.institution }}
+                </div>
+              {% endif %}
+
+              {% if profile.content %}
+                <div class="team-member-bio">
+                  {% capture profile_content %}{% include_relative {{ profile.content }} %}{% endcapture %}
+                  {{ profile_content | strip | markdownify }}
+                </div>
+              {% endif %}
+
+              {% if profile.more_info %}
+                <div class="team-member-more-info">
+                  {{ profile.more_info }}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </article>
+</div>

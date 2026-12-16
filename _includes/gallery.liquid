@@ -1,0 +1,90 @@
+<style>
+  .terralens-event {
+    margin: 2rem 0;
+  }
+  .terralens-event + .terralens-event {
+    border-top: 1px solid var(--global-divider-color, #8885);
+    padding-top: 2rem;
+  }
+  .terralens-event h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin: 0 0 0.3rem;
+  }
+  .terralens-event time {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+  .terralens-photos {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .terralens-photos figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .terralens-photos figure:only-child {
+    grid-column: 1 / -1;
+  }
+  .terralens-photos a {
+    display: block;
+  }
+  .terralens-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 34rem;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    cursor: zoom-in;
+  }
+  .terralens-photos figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    .terralens-photos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+{% assign ordered_events = page.events | sort: 'date' | reverse %}
+{% assign extensions = '.jpg,.jpeg,.png,.webp,.avif' | split: ',' %}
+{% assign event_files = site.static_files | where_exp: 'file', "file.path contains '/assets/events/'" | sort: 'name' %}
+
+<div class="terralens-events">
+  {% for event in ordered_events %}
+    {% assign directory = '/assets/events/' | append: event.folder | append: '/' %}
+    {% assign photo_number = 0 %}
+    <section class="terralens-event" aria-labelledby="event-{{ event.folder | escape }}">
+      <h2 id="event-{{ event.folder | escape }}">{{ event.title | escape }}</h2>
+      <time datetime="{{ event.date }}">{{ event.date | date: '%B %-d, %Y' }}</time>
+      <div class="terralens-photos">
+        {% for photo in event_files %}
+          {% assign extension = photo.extname | downcase %}
+          {% assign expected_path = directory | append: photo.name %}
+          {% if photo.path == expected_path and extensions contains extension %}
+            {% assign photo_number = photo_number | plus: 1 %}
+            {% assign caption = '' %}
+            {% if event.captions %}
+              {% assign caption = event.captions[photo.name] | default: '' %}
+            {% endif %}
+            {% assign fallback = event.title | append: ' — photo ' | append: photo_number %}
+            {% assign photo_url = photo.path | relative_url | escape %}
+            <figure>
+              <a href="{{ photo_url }}" aria-label="View full-size photo of {{ caption | default: fallback | escape }}">
+                <img src="{{ photo_url }}" alt="{{ caption | default: fallback | escape }}" loading="lazy" decoding="async">
+              </a>
+              {% if caption != '' %}
+                <figcaption>{{ caption | escape }}</figcaption>
+              {% endif %}
+            </figure>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>
