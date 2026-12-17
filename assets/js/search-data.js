@@ -11,10 +11,17 @@ ninja.data = [{
     },
   },{id: "nav-research",
           title: "Research",
-          description: "How TerraLens uses machine learning to study environmental change and forecast natural hazards.",
+          description: "Our research in spatio-temporal machine learning, environmental prediction, and natural hazard risk analysis.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/terralens/projects/";
+          },
+        },{id: "nav-publications",
+          title: "Publications",
+          description: "Research publications and foundational work in environmental AI, spatio-temporal modeling, and natural hazard prediction.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/terralens/publications/";
           },
         },{id: "nav-our-team",
           title: "Our Team",
