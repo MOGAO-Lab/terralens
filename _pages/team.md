@@ -4,7 +4,7 @@ permalink: /people/
 title: Our Team
 description: A research team advancing artificial intelligence and machine learning for environmental understanding, spatio-temporal prediction, and natural hazard risk analysis.
 nav: true
-nav_order: 7
+nav_order: 4
 
 profile_groups:
   - title: Faculty Investigators

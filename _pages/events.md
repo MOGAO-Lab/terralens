@@ -4,7 +4,7 @@ title: Gallery
 permalink: /gallery/
 description: Moments from research presentations, academic events, and team activities at TerraLens.
 nav: true
-nav_order: 8
+nav_order: 5
 
 # Put photos in assets/events/<folder>/ using names such as 01.jpg and 02.jpg.
 # To add an event, copy a title, date, and folder entry below.
